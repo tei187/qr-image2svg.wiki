@@ -1,10 +1,8 @@
+# **Description**
+
 ```php
 tei187\QrImage2Svg\Configuration::class
 ```
-
-<br>
-
-# **Description**
 
 Represents the configuration settings for the QR code conversion process.
 
