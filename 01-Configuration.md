@@ -1,10 +1,8 @@
-# Configuration
-
 ```php
 tei187\QrImage2Svg\Configuration::class
 ```
 
-## Description
+# Description
 
 Represents the configuration settings for the QR code conversion process.
 
@@ -13,9 +11,11 @@ such as the number of steps, threshold value, color channel, input path, output 
 and file name. It also includes validation logic to ensure the configuration parameters
 are within the expected ranges.
 
-## Usage
+---
 
-### Constructor parameters
+# Usage
+
+## Constructor parameters
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
@@ -43,9 +43,11 @@ $config = new Configuration(
 );
 ```
 
-### Path handling
+---
 
-#### Setting directories paths
+## Path handling
+
+### Setting directories paths
 
 See PathValidator for directory-specific methods and settings.
 
@@ -61,8 +63,9 @@ $config->setOutputDir('/download');
 ```
 To get these paths, you can use `getInputDir()` and `getOutputDir()`.
 
+---
 
-#### File handling
+### File handling
 
 See PathValidator for file-specific methods and settings.
 
@@ -76,7 +79,9 @@ $config->setFileName('image.jpg');
 
 This will assign the argument to `$fileName` property, as well as fill `$fileExtension` and `$fileBase`.
 
-#### Full paths
+---
+
+### Full paths
 To retrieve the full input path of the file, use `getFullInputPath()`. It accepts a boolean argument `validate`, which flags whether or not the path should be validated before being returned (turned off by default).
 ```php
 $config->getFullInputPath(); // returns '/upload/image.jpg`
