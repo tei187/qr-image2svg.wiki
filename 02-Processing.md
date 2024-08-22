@@ -27,7 +27,9 @@ $processor = new GD($config);
 ```
 <br>
 
-## **Output**
+## **Usage**
+
+### **Converting from image to vector**
 
 If configuration is properly set and defined, you can use the public `output()` method to process through the image and create a SVG file. It takes one argument as a boolean flag on whether or not the processor should find the correct number of steps/modules (by default `true`).
 
@@ -40,12 +42,21 @@ $processor->output();
 
 <br>
 
-## **Finding the correct modules count**
+### **Finding the correct modules count**
 
-If you do not want to generate the SVG image but would want to know the number of modules per axis, you can use a `suggestTilesQuantity()` method. It will return an integer value if analysis was successful, or `false` if not.
+If you do not want to generate the SVG image but would want to know the number of modules per axis, you can use a `suggestTilesQuantity()` method. It will return an integer value if analysis was successful, or `false` if not. Once again, there is no need to run this if you are translating from bitmap to vector images, as this method will launch automatically as default process, unless set otherwise.
 
 ```php
 $this->suggestTilesQuantity();
 ```
 
-Once again, there is no need to run this if you are translating from bitmap to vector images, as this method will launch automatically as default process, unless set otherwise.
+---
+
+The way this method works is:
+1. apply threshold filter and white border trimming
+2. calculate minimal (width / 177) and maximal (width/21) modules sizes.
+3. then a private method `__seekBorderEnd()` starts, looking for upper left corner mark. It operates on the assumptions of minimal and maximal module size, by parsing through row of the image looking for and counting continued black tiles. This gives us a rough estimate of how many modules there are in each axis.
+4. knowing the assumed size of the corner mark (as well as rough module size), interruptions are counted on the timing sequence line.
+5. the outcomes of point 3 and 4 are then being validated by comparison. If they are equal, method returns and integer value (between `21` and `177`). If not, boolean `false`.
+
+It is as close as I've gotten without making it absurdly wonky.
