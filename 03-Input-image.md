@@ -1,0 +1,1 @@
+This package in its current form has a rather limited scope when it comes to handling the input images. That being said, it requires the images to be prepared in a specific fashion in order to maximize a
