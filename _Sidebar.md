@@ -4,5 +4,6 @@
 * [Input image](03-Input-image)
 * Usage
   * [How it works?](04a-How-it-works)
-  * [Configuration](04b-Configuration)
-  * [Processing](04c-Processing)
+  * [PathValidator](04b-PathValidator)
+  * [Configuration](04c-Configuration)
+  * [Processing](04d-Processing)
